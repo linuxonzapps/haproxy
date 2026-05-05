@@ -14,7 +14,8 @@ fi
 current_dir="$PWD"
 echo $DISTRO > .distro_zab.txt
 apt-get update && apt-get install sudo -y
-# Clone linux-on-ibm-z to keep it current
+# Build static binary
+sed -i '/make all/s/$/ LDFLAGS="-static"/' /tmp/linux-on-ibm-z-scripts/HAProxy/${version}/build_haproxy.sh
 bash /tmp/linux-on-ibm-z-scripts/HAProxy/${version}/build_haproxy.sh -y
 tar cvfz haproxy-${version}-linux-s390x.tar.gz -C /usr/local/sbin haproxy -C /usr/local/sbin haproxy-reload -C /usr/local/sbin haproxy-dump-certs
 exit 0
